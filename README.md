@@ -24,7 +24,7 @@ That server exposes every tool, including the ones that update issues and delete
 
 | | |
 | --- | --- |
-| 17 read-only tools | `list_websites`, `get_realtime`, `get_overview`, `get_timeseries`, `list_issues`, `get_issue`, plus 11 segment tools (`get_pages`, `get_referrers`, `get_campaigns`, `get_countries`, `get_cities`, `get_regions`, `get_devices`, `get_browsers`, `get_operating_systems`, `get_hostnames`, `get_goals`). |
+| 21 read-only tools | `list_websites`, `get_realtime`, `get_realtime_map`, `get_metadata`, `get_overview`, `get_timeseries`, `list_issues`, `get_issue`, 12 segment tools (`get_pages`, `get_referrers`, `get_channels`, `get_campaigns`, `get_countries`, `get_cities`, `get_regions`, `get_devices`, `get_browsers`, `get_operating_systems`, `get_hostnames`, `get_goals`), and `get_breakdown`, which groups visitors by any of the 25 breakdown dimensions. |
 | 1 workspace key | A `flow_ws_` token covers every site in your workspace. |
 | 3 prompts | A [system prompt](prompts/system-prompt.md), a [Monday health report](prompts/monday-report.md), and a [what broke this week](prompts/what-broke.md) triage prompt. They work in any agent. |
 
@@ -67,7 +67,7 @@ CONNECTOR_SECRET=<your secret> \
 npm run smoke
 ```
 
-The smoke test runs `initialize`, counts the tools (expect 17), calls `list_websites`, and confirms a wrong secret gets a 401. If `list_websites` returns your domains, everything downstream works.
+The smoke test runs `initialize`, counts the tools (expect 21), calls `list_websites`, and confirms a wrong secret gets a 401. If `list_websites` returns your domains, everything downstream works.
 
 ### 4. Connect your agent
 
@@ -111,11 +111,13 @@ Copy [prompts/system-prompt.md](prompts/system-prompt.md) into the agent's custo
 
 **Workspace tokens need a website selector.** With a `flow_ws_` token, every call except `list_websites` needs `websiteId` or `domain`. A `flow_` website key does not, because it is already scoped.
 
-**Dates default to the last 30 days.** Send `startAt` and `endAt` together for a specific range. Omit both for the trailing 30 days.
+**Dates default to the last 30 days.** `startAt` defaults to 30 days ago and `endAt` to now, so either bound works alone. Omit both for the trailing 30 days.
 
-**`get_timeseries` needs `fields`.** It also takes `interval` (`hour`, `day`, `week`, `month`). The worker rejects a call without `fields` before it reaches Flowsery.
+**`get_timeseries` returns every metric.** It takes `interval` (`hour`, `day`, `week`, `month`); there is no field selector.
 
-**Filter values are case-sensitive.** `filter_device=Mobile` works, `filter_device=mobile` returns an empty list. Use the values the segment tools return (`Mobile`, `Chrome`, `Android`).
+**Filter values are case-sensitive.** `filter_device=Mobile` works, `filter_device=mobile` returns an empty list. Use the values the segment tools return: device is `Desktop`, `Mobile` or `Tablet`, region is the full name (`California`, not `CA`), and referrer is the source name (`Google`, not `google.com`).
+
+**`get_breakdown` covers what the segment tools don't.** Pass `dimension`: `device`, `page`, `entry_page`, `exit_link`, `hostname`, `referrer`, `channel`, `campaign`, `goal`, `country`, `region`, `city`, `browser`, `browser_version`, `os`, `os_version`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `ref`, `source`, `via` or `all_params`. The worker rejects a call without `dimension` before it reaches Flowsery.
 
 **Nothing here writes.** If you want status changes and draft PRs, that happens in Flowsery itself.
 

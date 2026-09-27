@@ -4,7 +4,7 @@ Save this as a recurring task in your agent (Grok Tasks, ChatGPT scheduled tasks
 Run my weekly session health report for [DOMAIN].
 
 1. Call get_overview twice: once for last week, once for the week before it.
-   Fields: visitors, sessions, bounce_rate, conversion_rate, revenue.
+   Read visitors, sessions, bounceRate, conversionRate and revenue.
 2. Call list_issues with status=open. Re-rank by sessionsCount descending.
 3. Call get_issue on the top 3 to pull stepsToReplicate and sampleRecordingId.
 4. Call get_pages and get_devices for last week, limit 10.
