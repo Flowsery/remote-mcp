@@ -1,0 +1,27 @@
+.github/workflows/deploy.yml
+  s_645be8adecd724::t_9c2556b4aed133 11-16
+README.md
+  s_645be8adecd724::t_660ff5a9901291 127,129-130
+package.json
+  s_645be8adecd724::t_78635ef6789765 5
+pnpm-lock.yaml
+  s_645be8adecd724::t_e3b3844a760f43 1-1065
+pnpm-workspace.yaml
+  s_645be8adecd724::t_cd36ae319c41d2 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a1b5463060f64b851b308b3d4b09fbea04830014",
+  "prompts": {},
+  "sessions": {
+    "s_645be8adecd724": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f3928954-f37d-41c3-8984-c1ed7915c876",
+        "model": "unknown"
+      },
+      "human_author": "Taras Shynkarenko <contact@tarasshynkarenko.com>"
+    }
+  }
+}
