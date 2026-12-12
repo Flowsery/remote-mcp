@@ -124,9 +124,10 @@ Copy [prompts/system-prompt.md](prompts/system-prompt.md) into the agent's custo
 ## Local development
 
 ```bash
+pnpm install
 cp .dev.vars.example .dev.vars   # fill in both values
-npm run dev                      # http://localhost:8787
-CONNECTOR_URL=http://localhost:8787 CONNECTOR_SECRET=<value from .dev.vars> npm run smoke
+pnpm dev                         # http://localhost:8787
+CONNECTOR_URL=http://localhost:8787 CONNECTOR_SECRET=<value from .dev.vars> pnpm smoke
 ```
 
 ## Deploy from GitHub Actions

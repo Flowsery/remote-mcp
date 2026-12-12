@@ -1,0 +1,9 @@
+packages:
+  - '.'
+
+strictDepBuilds: true
+dangerouslyAllowAllBuilds: false
+allowBuilds:
+  bun: true
+  esbuild: true
+  workerd: true
