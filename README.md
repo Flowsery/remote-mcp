@@ -25,14 +25,14 @@ That server exposes every tool, including the ones that update issues and delete
 | | |
 | --- | --- |
 | 21 read-only tools | `list_websites`, `get_realtime`, `get_realtime_map`, `get_metadata`, `get_overview`, `get_timeseries`, `list_issues`, `get_issue`, 12 segment tools (`get_pages`, `get_referrers`, `get_channels`, `get_campaigns`, `get_countries`, `get_cities`, `get_regions`, `get_devices`, `get_browsers`, `get_operating_systems`, `get_hostnames`, `get_goals`), and `get_breakdown`, which groups visitors by any of the 25 breakdown dimensions. |
-| 1 workspace key | A `flow_ws_` token covers every site in your workspace. |
+| 1 API token | A `flow_ws_` token covers every site in one account. |
 | 3 prompts | A [system prompt](prompts/system-prompt.md), a [Monday health report](prompts/monday-report.md), and a [what broke this week](prompts/what-broke.md) triage prompt. They work in any agent. |
 
 ## Setup, about 20 minutes
 
 ### 1. Create a Flowsery API token
 
-In Flowsery, open the workspace **API Tokens** page and create a token. It starts with `flow_ws_` and reaches every website in the workspace, so every call needs a `websiteId` or `domain`. The agent gets those from `list_websites`.
+In Flowsery, open the **API Tokens** page and create a token. It starts with `flow_ws_` and reaches every website in the account you create it in, so every call needs a `websiteId` or `domain`. The agent gets those from `list_websites`.
 
 A website API key from **Settings > API** also works. It starts with `flow_` and is already scoped to one site, so no `websiteId` is needed. Either secret is shown once. Copy it right away.
 
@@ -109,7 +109,7 @@ Copy [prompts/system-prompt.md](prompts/system-prompt.md) into the agent's custo
 
 **The API sort order is not impact.** `list_issues` sorts by `severity` (default) or `recency`. A medium issue that hit 140 sessions is usually more expensive than a critical that hit 3. The system prompt tells the agent to re-rank on `sessionsCount` every time. Skip that instruction and you get the same order your dashboard already shows.
 
-**Workspace tokens need a website selector.** With a `flow_ws_` token, every call except `list_websites` needs `websiteId` or `domain`. A `flow_` website key does not, because it is already scoped.
+**API tokens need a website selector.** With a `flow_ws_` token, every call except `list_websites` needs `websiteId` or `domain`. A `flow_` website key does not, because it is already scoped.
 
 **Dates default to the last 30 days.** `startAt` defaults to 30 days ago and `endAt` to now, so either bound works alone. Omit both for the trailing 30 days.
 

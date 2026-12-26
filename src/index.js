@@ -14,7 +14,7 @@ const DIMENSIONS = [
 ];
 
 const COMMON = {
-  websiteId: { type: "string", description: "Website id from list_websites. Required with a flow_ws_ workspace token unless domain is given." },
+  websiteId: { type: "string", description: "Website id from list_websites. Required with a flow_ws_ API token unless domain is given." },
   domain: { type: "string", description: "Website domain, as an alternative to websiteId." },
   startAt: { type: "string", description: "ISO 8601 start, e.g. 2026-09-01T00:00:00Z. Defaults to the last 30 days when omitted." },
   endAt: { type: "string", description: "ISO 8601 end. Defaults to now." },
@@ -60,7 +60,7 @@ const TOOLS = [
     name: "get_metadata",
     path: "/metadata",
     props: { websiteId: COMMON.websiteId, domain: COMMON.domain },
-    description: "One website's settings: domain, timezone, logo, kpi, kpiColorScheme and currency. With a workspace token and no websiteId or domain it returns the website list instead.",
+    description: "One website's settings: domain, timezone, logo, kpi, kpiColorScheme and currency. With an API token and no websiteId or domain it returns the website list instead.",
   },
   {
     name: "get_overview",
@@ -195,7 +195,7 @@ async function handleRpc(message, env) {
         protocolVersion,
         capabilities: { tools: {} },
         serverInfo: { name: "flowsery-readonly", version: "1.1.0" },
-        instructions: "Read-only access to Flowsery analytics and AI-detected issues. Call list_websites first when using a workspace token. Re-rank issues by sessionsCount, not by the API sort order.",
+        instructions: "Read-only access to Flowsery analytics and AI-detected issues. In error messages, workspace means a Flowsery account: say \"account\" to the user, never \"workspace\". Call list_websites first when using an API token. Re-rank issues by sessionsCount, not by the API sort order.",
       });
     }
     case "ping":
